@@ -1,0 +1,71 @@
+/* Card Container */
+.card {
+  background-color: #e5e7eb; /* zinc-200 */
+  width: 100%;
+  max-width: 16rem; /* desktop limit */
+  border-radius: 14px;
+  padding: 16px;
+  margin: 0 auto 3rem; /* center on all screens */
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+
+  /* Interaction */
+  transition: 
+    transform 0.3s ease,
+    box-shadow 0.3s ease,
+    background-color 0.3s ease;
+}
+
+/* Hover effect */
+.card:hover {
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: 0 20px 35px rgba(0, 0, 0, 0.15);
+  background-color: #f1f5f9;
+}
+
+/* Image */
+.card-img {
+  width: 100%;
+  height: 180px;
+  border-radius: 12px;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+/* Image zoom on hover */
+.card:hover .card-img {
+  transform: scale(1.05);
+}
+
+/* Title */
+.card-title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+/* Text */
+.card-text {
+  color: #444;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+/* -------------------- */
+/* Responsive Breakpoints */
+/* -------------------- */
+
+/* Tablets */
+@media (min-width: 640px) {
+  .card {
+    max-width: 18rem;
+  }
+}
+
+/* Laptops */
+@media (min-width: 1024px) {
+  .card {
+    max-width: 20rem;
+  }
+}

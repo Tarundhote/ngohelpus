@@ -1,0 +1,91 @@
+/* ================= BASE STYLE (ALL SCREENS) ================= */
+
+.hero-container {
+  background-color: #e5e7eb;
+  border-radius: 16px;
+  margin: 12px;
+  padding: 24px;
+  height: 70vh;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.hero-title {
+  font-size: 7vw;
+  font-weight: 700;
+  letter-spacing: -0.05em;
+  margin-bottom: 20px;
+  animation: slideFade 1.2s ease-out forwards;
+}
+
+.hero-text {
+  font-size: 2.25rem;
+  letter-spacing: -0.025em;
+  margin-bottom: 20px;
+  color: #333;
+}
+
+/* ================= RESPONSIVE ONLY SIZE ================= */
+
+/* Large screens */
+@media (min-width: 1400px) {
+  .hero-title {
+    font-size: 6.5rem;
+  }
+}
+
+/* Tablets */
+@media (max-width: 1024px) {
+  .hero-title {
+    font-size: 8vw;
+  }
+
+  .hero-text {
+    font-size: 2rem;
+  }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .hero-container {
+    height: auto;
+    padding: 20px;
+  }
+
+  .hero-title {
+    font-size: 9vw;
+    text-align: center;
+  }
+
+  .hero-text {
+    font-size: 1.5rem;
+    text-align: center;
+  }
+}
+
+/* Small mobile */
+@media (max-width: 480px) {
+  .hero-title {
+    font-size: 10vw;
+  }
+
+  .hero-text {
+    font-size: 1.2rem;
+  }
+}
+
+/* ================= ANIMATION ================= */
+
+@keyframes slideFade {
+  0% {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

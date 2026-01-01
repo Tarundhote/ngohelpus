@@ -1,0 +1,118 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* ================= HEADER ================= */
+.container {
+  width: 100%;
+  height: 70px;
+  padding: 0 30px;
+  background-color: #ffffff;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+/* ================= LOGO ================= */
+.logo img {
+  height: 70px;
+  object-fit: contain;
+}
+
+/* ================= NAVBAR (DESKTOP) ================= */
+.navbar {
+  display: flex;
+  gap: 25px;
+}
+
+.navbar a {
+  text-decoration: none;
+  color: #222;
+  font-weight: 600;
+  font-size: 20px;
+  transition: color 0.3s ease;
+}
+
+.navbar a:hover {
+  color: #2563eb;
+}
+
+/* ================= HAMBURGER ICON ================= */
+.menu-icon {
+  display: none;
+  font-size: 28px;
+  cursor: pointer;
+  border: 2px solid hotpink;
+  padding: 6px 12px;
+  border-radius: 6px;
+  background: transparent;
+}
+
+/* ================= MOBILE VIEW ================= */
+@media (max-width: 768px) {
+
+  /* Hide desktop navbar */
+  .navbar {
+    display: flex;
+    display: none;
+  }
+
+  /* Show hamburger */
+  .menu-icon {
+    display: block;
+    z-index: 1100;
+  }
+
+  /* Mobile dropdown menu */
+  .navbar.active {
+    display: flex;
+    flex-direction: column;
+
+    position:fixed;        /* ✅ overlay, not overlap */
+    top: 20px;              /* exactly below header */
+    left: 0;
+    width: 100%;
+
+    background: #ffffff;
+    padding: 30px 0;
+    gap: 22px;
+    align-items: center;
+
+    z-index: 1000;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+  }
+
+  /* Mobile nav links */
+  .navbar a {
+    font-size: 18px;
+    font-weight: 600;
+    padding: 8px 0;
+  }
+}
+
+
+/* ================= ANIMATION ================= */
+@keyframes slideDown {
+  from {
+    transform: translateY(-20px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* ================= PAGE CONTENT FIX ================= */
+body {
+  padding-top: 30px; /* prevents overlap with sticky header */
+}
